@@ -1,0 +1,143 @@
+# Student Progress Tracker
+
+## Current Phase
+Phase 2: Database Design
+
+## Completed Steps
+
+### Phase 0 — Environment Setup ✅
+- [x] Node.js installed (v24.14.0)
+- [x] VS Code installed (v1.111.0)
+- [x] Git installed (v2.53.0)
+- [x] PostgreSQL installed (v18.3)
+- [x] pgAdmin installed
+- [x] First Git repository created
+
+### Phase 1 — Project Architecture & Skeleton ✅
+- [x] Backend folder created and initialised as Node.js project
+- [x] Express installed and configured
+- [x] First server file created (backend/src/index.js)
+- [x] nodemon installed and configured for auto-restart
+- [x] npm scripts configured (start, dev)
+- [x] React frontend created with Vite
+- [x] Tailwind CSS installed and configured
+- [x] React Router installed and configured
+- [x] Sidebar layout component built (fixed, locked to left)
+- [x] Layout component built with Outlet for page content
+- [x] All core pages created (Landing, Dashboard, Borrowers, Loans, Payments, NotFound)
+- [x] All pages routed correctly in App.jsx
+- [x] Dark indigo style guide defined and applied consistently
+- [x] Vite proxy configured to forward /api requests to backend
+- [x] Axios installed on frontend
+- [x] /api/health endpoint added to backend
+- [x] Frontend successfully connected to backend via Axios
+- [x] Error handling verified (tested with backend shut off)
+- [x] Phase 1 committed to Git
+
+## Last Session Summary
+Date: 2026-03-11
+What we covered: Phase 1 complete — full backend and frontend skeleton built
+Where we stopped: Phase 1 complete, Git committed, ready to begin Phase 2
+
+## Key Decisions Made This Session
+
+### App Style Guide
+- Primary colour: Indigo-500 / Indigo-600 (#6366f1)
+- Primary hover: Indigo-700
+- Background: Gray-950 (darkest)
+- Surface (cards, sidebar): Gray-900
+- Border: Gray-800
+- Text primary: White
+- Text muted: Gray-400
+- Overall vibe: Bold & modern dark theme (reference: Stakent dashboard)
+
+### Layout Decision
+- Sidebar navigation (fixed left) — NOT a top navbar
+- Sidebar width: w-64
+- Main content area scrolls independently
+- Layout component owns the shell (background, padding, sidebar)
+- Individual pages own only their content
+
+### Architecture Decisions
+- Frontend and backend are separate projects in separate folders
+- All API routes prefixed with /api
+- Vite proxy forwards /api requests to localhost:3000
+- Dashboard page intentionally left empty — content TBD once real data flows
+
+## Known Struggles / Watch Out For
+- PostgreSQL PATH variable needed to be added manually on Windows
+- Project folder is named "python-web-app" — this is the client project
+  name, not the Python language
+- PowerShell Execution Policy needed to be set to RemoteSigned for npm to work
+- Layout component handles bg-gray-950 and padding — pages inside Layout
+  should NOT redeclare these (Dashboard, Borrowers, Loans, Payments)
+- Landing and NotFound ARE outside Layout so they DO need their own
+  bg-gray-950 and min-h-screen
+
+## Project File Structure (End of Phase 1)
+```
+python-web-app/
+├── backend/
+│   ├── src/
+│   │   └── index.js          ← Express server entry point
+│   ├── node_modules/
+│   ├── package.json
+│   └── package-lock.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Layout.jsx    ← Sidebar + Outlet wrapper
+│   │   │   └── Sidebar.jsx   ← Fixed left navigation
+│   │   ├── pages/
+│   │   │   ├── Landing.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Borrowers.jsx
+│   │   │   ├── Loans.jsx
+│   │   │   ├── Payments.jsx
+│   │   │   └── NotFound.jsx
+│   │   ├── App.jsx           ← Routes defined here
+│   │   ├── App.css           ← Empty (intentional)
+│   │   ├── index.css         ← Tailwind import only
+│   │   └── main.jsx          ← React entry point
+│   ├── node_modules/
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js        ← Tailwind plugin + proxy config
+│
+└── README.md
+```
+
+## Stack Decisions Made
+- OS: Windows ✅
+- Node.js: v24.14.0 ✅
+- npm: v11.9.0 ✅
+- Editor: VS Code v1.111.0 ✅
+- Git: v2.53.0 ✅
+- PostgreSQL: v18.3 ✅
+- Database GUI: pgAdmin ✅
+- Backend Framework: Express.js ✅
+- Frontend Framework: React + Vite ✅
+- Styling: Tailwind CSS ✅
+- Routing: React Router DOM ✅
+- HTTP Client: Axios ✅
+- Dev Tool: nodemon ✅
+
+## VS Code Extensions Installed
+- Prettier - Code Formatter ✅
+- ESLint ✅
+- Prisma ✅
+- Thunder Client ✅
+- GitLens ✅
+
+## Git Configuration
+- Username: KenLimHG
+- Email: kenlim@jliggroup.com
+
+## Project Location
+- C:\Users\admin\Projects\python-web-app
+
+## Running the Project
+- Backend:  cd backend  → npm run dev  → http://localhost:3000
+- Frontend: cd frontend → npm run dev  → http://localhost:5173
+- Always run BOTH servers simultaneously in separate terminal windows
